@@ -61,7 +61,6 @@ export function ProgressAnalytics({ tasks, categories }: ProgressAnalyticsProps)
             </ResponsiveContainer>
           </CardContent>
         </Card>
-        {/* Placeholder for other charts */}
         <Card className="flex flex-col items-center justify-center bg-muted/50">
            <CardHeader>
             <CardTitle className="text-muted-foreground">Skill Proficiency</CardTitle>
