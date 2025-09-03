@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
+import { useLocalStorage } from '@/hooks/use-local-storage';
 import { categories as mockCategories, tasks as mockTasks } from '@/lib/mock-data';
 import type { Task } from '@/types';
 import { isToday, isFuture } from 'date-fns';
@@ -30,7 +31,7 @@ type Filter = 'all' | 'today' | 'upcoming' | 'completed';
 
 export function Dashboard() {
   const { toast } = useToast();
-  const [tasks, setTasks] = useState<Task[]>(mockTasks);
+  const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', mockTasks);
   const [categories] = useState(mockCategories);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -69,16 +70,18 @@ export function Dashboard() {
   };
   
   const filteredTasks = useMemo(() => {
+    // Ensure tasks is an array before filtering
+    const tasksToFilter = Array.isArray(tasks) ? tasks : [];
     switch (filter) {
       case 'today':
-        return tasks.filter(task => task.dueDate && isToday(new Date(task.dueDate)));
+        return tasksToFilter.filter(task => task.dueDate && isToday(new Date(task.dueDate)));
       case 'upcoming':
-        return tasks.filter(task => task.dueDate && isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate)));
+        return tasksToFilter.filter(task => task.dueDate && isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate)));
       case 'completed':
-        return tasks.filter(task => task.completed);
+        return tasksToFilter.filter(task => task.completed);
       case 'all':
       default:
-        return tasks;
+        return tasksToFilter;
     }
   }, [tasks, filter]);
 
