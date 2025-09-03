@@ -34,7 +34,7 @@ export function ProgressAnalytics({ tasks, categories }: ProgressAnalyticsProps)
   return (
     <section>
       <h2 className="text-2xl font-semibold mb-4">Progress Analytics</h2>
-      <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-1">
         <Card>
           <CardHeader>
             <CardTitle>Task Completion by Category</CardTitle>
@@ -59,14 +59,6 @@ export function ProgressAnalytics({ tasks, categories }: ProgressAnalyticsProps)
                 <Bar dataKey="completed" fill="hsl(var(--primary))" name="Completed Tasks" />
               </BarChart>
             </ResponsiveContainer>
-          </CardContent>
-        </Card>
-        <Card className="flex flex-col items-center justify-center bg-muted/50">
-           <CardHeader>
-            <CardTitle className="text-muted-foreground">Skill Proficiency</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">Radar chart coming soon</p>
           </CardContent>
         </Card>
       </div>
