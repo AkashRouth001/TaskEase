@@ -4,6 +4,7 @@ import { suggestTaskCategory } from '@/ai/flows/suggest-task-category';
 import { generateWeeklyInsights } from '@/ai/flows/generate-weekly-insights';
 import type { Task, Category } from '@/types';
 import { z } from 'zod';
+import { categories as mockCategories } from '@/lib/mock-data';
 
 const suggestCategorySchema = z.object({
   description: z.string(),
@@ -52,7 +53,7 @@ const GenerateWeeklyInsightsOutputSchema = z.object({
 export type GenerateWeeklyInsightsOutput = z.infer<typeof GenerateWeeklyInsightsOutputSchema>;
 
 
-export async function generateInsightsAction(tasks: Task[], categories: Category[]) {
+export async function generateInsightsAction(tasks: Task[]) {
   try {
     if (tasks.length === 0) {
       return { success: false, insights: null, error: 'Not enough data for insights.' };
@@ -60,7 +61,7 @@ export async function generateInsightsAction(tasks: Task[], categories: Category
     
     // Map categoryId to category name for the AI
     const tasksWithCategoryNames = tasks.map(task => {
-      const category = categories.find(c => c.id === task.categoryId);
+      const category = mockCategories.find(c => c.id === task.categoryId);
       return {
         title: task.title,
         completed: task.completed,

@@ -29,7 +29,8 @@ export function WeeklyInsights({ tasks, categories }: WeeklyInsightsProps) {
       setIsLoading(true);
       setError(null);
       try {
-        const result = await generateInsightsAction(tasks, categories);
+        // We only need to pass tasks, as categories are handled on the server
+        const result = await generateInsightsAction(tasks);
         if (result.success && result.insights) {
           setInsights(result.insights);
         } else {
@@ -43,7 +44,7 @@ export function WeeklyInsights({ tasks, categories }: WeeklyInsightsProps) {
     };
 
     fetchInsights();
-  }, [tasks, categories]);
+  }, [tasks]);
 
   return (
     <Card>
