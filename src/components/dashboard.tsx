@@ -15,7 +15,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { categories as mockCategories, tasks as mockTasks } from '@/lib/mock-data';
 import type { Task } from '@/types';
-import { isToday, isFuture, isPast } from 'date-fns';
+import { isToday, isFuture } from 'date-fns';
 
 import { CalendarView } from './calendar-view';
 import { Logo } from './logo';
@@ -87,7 +87,7 @@ export function Dashboard() {
     <div className="grid min-h-screen w-full lg:grid-cols-[280px_1fr]">
       <div className="hidden border-r bg-card lg:block">
         <div className="flex h-full max-h-screen flex-col gap-2">
-          <div className="flex h-[60px] items-center border-b px-6">
+          <div className="flex h-[64px] items-center border-b px-6">
             <Logo />
           </div>
           <div className="flex-1 overflow-auto py-2">
@@ -98,12 +98,12 @@ export function Dashboard() {
         </div>
       </div>
       <div className="flex flex-col">
-        <header className="flex h-14 lg:h-[60px] items-center gap-4 border-b bg-card/80 px-6 backdrop-blur-sm sticky top-0 z-10">
+        <header className="flex h-[64px] items-center gap-4 border-b bg-background/80 px-6 backdrop-blur-sm sticky top-0 z-10">
           {/* Mobile Nav could go here */}
           <div className="flex-1">
             {/* Can add search or other header items */}
           </div>
-          <Button onClick={handleAddTask} className="btn-gradient">
+          <Button onClick={handleAddTask} className="btn-gradient rounded-full">
             <Plus className="mr-2 h-4 w-4" /> Add Task
           </Button>
           <ThemeToggle />

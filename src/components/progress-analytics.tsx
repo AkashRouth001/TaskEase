@@ -33,7 +33,7 @@ export function ProgressAnalytics({ tasks, categories }: ProgressAnalyticsProps)
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold mb-4">Progress Analytics</h2>
+      <h2 className="text-2xl font-semibold mb-4 font-headline">Progress Analytics</h2>
       <div className="grid gap-6 md:grid-cols-1">
         <Card>
           <CardHeader>
@@ -52,11 +52,12 @@ export function ProgressAnalytics({ tasks, categories }: ProgressAnalyticsProps)
                   contentStyle={{
                     backgroundColor: 'hsl(var(--background))',
                     borderColor: 'hsl(var(--border))',
+                    borderRadius: 'var(--radius)',
                   }}
                 />
                 <Legend />
-                <Bar dataKey="total" fill="hsl(var(--secondary))" name="Total Tasks" />
-                <Bar dataKey="completed" fill="hsl(var(--primary))" name="Completed Tasks" />
+                <Bar dataKey="total" fill="hsl(var(--chart-2))" name="Total Tasks" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="completed" fill="hsl(var(--chart-1))" name="Completed Tasks" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

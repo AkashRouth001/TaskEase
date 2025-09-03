@@ -4,55 +4,55 @@
 
 @layer base {
   :root {
-    --background: 220 13% 97%; /* #F6F7F9 */
-    --foreground: 220 23% 8%; /* #0B1220 */
-    --card: 0 0% 100%; /* #FFFFFF */
-    --card-foreground: 220 23% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 23% 8%;
-    --primary: 204 82% 56%; /* Pale Blue */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 13% 95%; /* #F1F3F6 */
-    --secondary-foreground: 220 23% 8%;
-    --muted: 220 9% 45%; /* #6B7280 */
-    --muted-foreground: 220 9% 45%;
-    --accent: 25 71% 70%; /* Muted Orange */
-    --accent-foreground: 220 23% 8%;
-    --destructive: 355 100% 67%; /* #FF5A6A */
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 23% 8% / 0.04;
+    --background: 240 100% 100%; /* #FFFFFF */
+    --foreground: 224 71% 4%; /* #111827 */
+    --card: 220 13% 97%; /* #F6F7F9 - Surface/Cards */
+    --card-foreground: 224 71% 4%;
+    --popover: 240 100% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 221 83% 53%; /* #2563EB - Electric Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 262 83% 58%; /* #7C3AED - Purple */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 9% 65%; /* #9CA3AF */
+    --muted-foreground: 220 9% 65%;
+    --accent: 220 13% 95%;
+    --accent-foreground: 224 71% 4%;
+    --destructive: 355 86% 61%; /* #EF4444 */
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 246 100% 65%; /* #5B4DFF - Primary-2 for rings */
+    --ring: 221 83% 53%;
     --radius: 12px;
-    --chart-1: 176 91% 40%;
-    --chart-2: 246 100% 65%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 220 14% 93%; /* #E6E9EE */
     --chart-3: 38 92% 56%;
     --chart-4: 355 100% 67%;
     --chart-5: 215 20% 65%;
   }
 
   .dark {
-    --background: 224 16% 12%;
-    --foreground: 210 20% 98%;
-    --card: 223 15% 16%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 16% 12%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 204 72% 66%;
-    --primary-foreground: 220 23% 8%;
-    --secondary: 223 15% 20%;
-    --secondary-foreground: 210 20% 98%;
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 63%;
+    --primary-foreground: 224 71% 4%;
+    --secondary: 262 83% 68%;
+    --secondary-foreground: 224 71% 4%;
     --muted: 215 20% 65%;
     --muted-foreground: 215 20% 65%;
-    --accent: 25 61% 75%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 355 80% 70%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 210 20% 98% / 0.08;
-    --input: 223 15% 20%;
-    --ring: 246 80% 75%;
-    --chart-1: 176 81% 45%;
-    --chart-2: 246 80% 75%;
+    --accent: 224 71% 15%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 355 76% 71%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 40% 98% / 0.08;
+    --input: 224 71% 15%;
+    --ring: 221 83% 63%;
+    --chart-1: 221 83% 63%;
+    --chart-2: 215 28% 17%;
     --chart-3: 38 82% 66%;
     --chart-4: 355 80% 70%;
     --chart-5: 215 20% 65%;
@@ -70,13 +70,13 @@
 
 @layer components {
   .btn-gradient {
-    @apply text-white font-semibold rounded-lg px-4 py-2 bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(246,100%,65%)] shadow-lg shadow-[hsl(var(--primary)/0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[hsl(var(--primary)/0.25)];
+    @apply text-white font-semibold rounded-lg px-4 py-2 bg-gradient-to-r from-primary to-secondary shadow-lg shadow-[hsl(var(--primary)/0.2)] transition-transform duration-200 hover:scale-105 hover:shadow-xl hover:shadow-[hsl(var(--primary)/0.25)];
     transition-timing-function: cubic-bezier(.22,.9,.35,1);
   }
-  
+
   /* Tabs token overrides */
   :root {
-    --tabs-bg: #F1F3F6;
+    --tabs-bg: hsl(220 13% 97%);
     --tabs-surface: #FFFFFF;
     --tabs-radius: 12px;
     --tabs-gap: 12px;
@@ -110,8 +110,8 @@
 
   /* Individual tab item — DO NOT grow */
   .tab {
-    @apply flex-shrink-0 px-3 py-2 rounded-lg bg-transparent font-semibold border border-transparent cursor-pointer min-w-[72px] box-border;
-    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+    @apply flex-shrink-0 px-3 py-2 rounded-lg bg-transparent font-semibold border border-transparent cursor-pointer min-w-[72px] box-border transition-all;
+    transition-timing-function: var(--ease);
   }
 
   /* Active tab — pill style, small lift */
