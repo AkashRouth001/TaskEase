@@ -23,6 +23,7 @@ import { MainNav } from './main-nav';
 import { TaskForm } from './task-form';
 import { TaskList } from './task-list';
 import { ThemeToggle } from './theme-toggle';
+import { WeeklyInsights } from './weekly-insights';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'completed';
 
@@ -107,8 +108,9 @@ export function Dashboard() {
           <ThemeToggle />
         </header>
         <main className="flex-1 p-4 md:p-6 lg:p-8">
+          <WeeklyInsights tasks={tasks} categories={categories} />
           {view === 'list' ? (
-            <>
+            <div className="mt-8">
               <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
                 <TabsList>
                   <TabsTrigger value="all">All Tasks</TabsTrigger>
@@ -126,9 +128,11 @@ export function Dashboard() {
                   onEditTask={handleEditTask}
                 />
               </div>
-            </>
+            </div>
           ) : (
-            <CalendarView tasks={tasks} />
+            <div className="mt-8">
+              <CalendarView tasks={tasks} />
+            </div>
           )}
         </main>
       </div>
