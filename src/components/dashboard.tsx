@@ -24,6 +24,7 @@ import { TaskForm } from './task-form';
 import { TaskList } from './task-list';
 import { ThemeToggle } from './theme-toggle';
 import { ProgressAnalytics } from './progress-analytics';
+import { AiChatAssistant } from './ai-chat-assistant';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'completed';
 
@@ -51,7 +52,7 @@ export function Dashboard() {
   };
 
   const handleDeleteTask = (taskId: string) => {
-    setTasks(tasks.filter((t) => t.id !== taskId));
+    setTasks(tasks.filter((t) => (t.id !== taskId)));
     toast({ title: 'Task deleted successfully' });
   };
 
@@ -159,6 +160,7 @@ export function Dashboard() {
           </div>
         </SheetContent>
       </Sheet>
+      <AiChatAssistant />
     </div>
   );
 }

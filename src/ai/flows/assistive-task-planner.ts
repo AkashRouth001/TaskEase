@@ -28,7 +28,7 @@ const AssistiveTaskPlannerOutputSchema = z.object({
   duration: z.string().describe('An estimation of how long the task might take.'),
   suggestions: z
     .string()
-    .describe('Smart suggestions, resources, or steps to complete the task more effectively.'),
+    .describe('Smart suggestions, resources, or steps to complete the task more effectively, including whether it seems like a high-value task.'),
   motivation: z.string().describe('A short, positive motivational hint to encourage the user.'),
 });
 
@@ -46,7 +46,7 @@ const prompt = ai.definePrompt({
 Your role is to help the user plan, prioritize, and execute tasks effectively.
 
 Analyze the given task and provide:
-1.  **Priority Level** (Urgent / High / Medium / Low)
+1.  **Priority Level** (Urgent / High / Medium / Low). Determine if this seems like high-value work.
 2.  **Best Suggested Time** to complete it (based on typical human productivity cycles – e.g., morning for deep work, afternoon for meetings, evening for light tasks).
 3.  **Suggested Duration** (how much time it may take).
 4.  **Smart Suggestions** (tips, resources, or steps to complete the task faster).

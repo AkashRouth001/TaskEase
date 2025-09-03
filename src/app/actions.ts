@@ -3,6 +3,7 @@
 import { suggestTaskCategory } from '@/ai/flows/suggest-task-category';
 import { generateWeeklyInsights } from '@/ai/flows/generate-weekly-insights';
 import { assistiveTaskPlanner } from '@/ai/flows/assistive-task-planner';
+import { chatAssistant } from '@/ai/flows/chat-assistant';
 import type { Task } from '@/types';
 import { z } from 'zod';
 import { categories as mockCategories } from '@/lib/mock-data';
@@ -121,5 +122,31 @@ export async function getTaskAssistanceAction(
   } catch (error) {
     console.error('Error getting task assistance:', error);
     return { success: false, assistance: null, error: 'Failed to get task assistance.' };
+  }
+}
+
+// Chat Assistant Action
+const ChatAssistantInputSchema = z.object({
+  message: z.string(),
+});
+
+export async function chatAssistantAction(
+  formData: FormData
+): Promise<{ success: boolean; reply: string | null; error: string | null }> {
+  try {
+    const { message } = ChatAssistantInputSchema.parse({
+      message: formData.get('message'),
+    });
+
+    if (!message || message.trim().length < 1) {
+      return { success: false, reply: null, error: 'Message is empty.' };
+    }
+
+    const { reply } = await chatAssistant({ message });
+    return { success: true, reply, error: null };
+
+  } catch (error) {
+    console.error('Error in chat assistant:', error);
+    return { success: false, reply: null, error: 'Failed to get a reply.' };
   }
 }

@@ -76,32 +76,12 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
   const [assistanceError, setAssistanceError] = React.useState<string | null>(null);
 
   const taskTitle = form.watch('title');
+  const debouncedTaskTitle = useDebounce(taskTitle, 1000);
 
-  React.useEffect(() => {
-    async function getSuggestion() {
-      if (debouncedDescription && debouncedDescription.length > 10) {
-        setIsSuggesting(true);
-        const formData = new FormData();
-        formData.append('description', debouncedDescription);
-        const result = await suggestCategoryAction(formData);
-        if (result.success && result.category) {
-          const matchedCategory = categories.find(c => c.name.toLowerCase() === result.category!.toLowerCase());
-          if (matchedCategory) {
-            setSuggestion(matchedCategory.id);
-          }
-        }
-        setIsSuggesting(false);
-      } else {
-        setSuggestion(null);
-      }
-    }
-    getSuggestion();
-  }, [debouncedDescription, categories]);
-
-  const handleGetAssistance = async () => {
+  const handleGetAssistance = React.useCallback(async () => {
     const taskContent = form.getValues('description') || form.getValues('title');
-    if (taskContent.trim().length < 5) {
-      setAssistanceError('Please enter a title or description first (min 5 chars).');
+    if (taskContent.trim().length < 10) {
+      setAssistance(null);
       return;
     }
 
@@ -123,8 +103,34 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
     } finally {
       setIsAssisting(false);
     }
-  };
+  }, [form]);
 
+
+  React.useEffect(() => {
+    handleGetAssistance();
+  }, [debouncedTaskTitle, debouncedDescription, handleGetAssistance]);
+
+
+  React.useEffect(() => {
+    async function getSuggestion() {
+      if (debouncedDescription && debouncedDescription.length > 10) {
+        setIsSuggesting(true);
+        const formData = new FormData();
+        formData.append('description', debouncedDescription);
+        const result = await suggestCategoryAction(formData);
+        if (result.success && result.category) {
+          const matchedCategory = categories.find(c => c.name.toLowerCase() === result.category!.toLowerCase());
+          if (matchedCategory) {
+            setSuggestion(matchedCategory.id);
+          }
+        }
+        setIsSuggesting(false);
+      } else {
+        setSuggestion(null);
+      }
+    }
+    getSuggestion();
+  }, [debouncedDescription, categories]);
 
   const handleFormSubmit = (data: TaskFormValues) => {
     const submittedTask = {
@@ -173,10 +179,7 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
         />
 
         <div className="space-y-4">
-          <Button type="button" variant="outline" onClick={handleGetAssistance} disabled={isAssisting} className="w-full">
-            <Sparkles className="mr-2 h-4 w-4" />
-            {isAssisting ? 'Analyzing Task...' : 'Get AI Assistance'}
-          </Button>
+          {isAssisting && <p className="text-sm text-muted-foreground text-center">AI Assistant is analyzing...</p>}
 
           {assistanceError && (
              <Alert variant="destructive">
@@ -188,10 +191,11 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
 
           {assistance && (
             <Card className="bg-secondary/50">
-              <CardHeader>
-                <CardTitle className="text-base">AI Suggestions</CardTitle>
+              <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-2">
+                 <Sparkles className="h-5 w-5 text-primary" />
+                <CardTitle className="text-base font-semibold">AI Suggestions</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm">
+              <CardContent className="space-y-3 text-sm pt-4">
                 <p><strong>Priority:</strong> {assistance.priority}</p>
                 <p><strong>Best Time:</strong> {assistance.bestTime}</p>
                 <p><strong>Duration:</strong> {assistance.duration}</p>
