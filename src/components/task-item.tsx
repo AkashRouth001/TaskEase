@@ -1,8 +1,6 @@
 import { format, isPast, isToday } from 'date-fns';
 import {
   Calendar as CalendarIcon,
-  ChevronUp,
-  ChevronsUp,
   Circle,
   Edit,
   MoreVertical,
@@ -30,16 +28,10 @@ interface TaskItemProps {
   onEditTask: () => void;
 }
 
-const priorityIcons = {
-  Low: <Circle className="h-4 w-4" />,
-  Medium: <ChevronUp className="h-4 w-4" />,
-  High: <ChevronsUp className="h-4 w-4" />,
-};
-
 const priorityColors = {
-  Low: 'text-gray-500',
-  Medium: 'text-yellow-500',
-  High: 'text-red-500',
+  Low: 'bg-green-500',
+  Medium: 'bg-yellow-500',
+  High: 'bg-red-500',
 };
 
 export function TaskItem({
@@ -71,6 +63,7 @@ export function TaskItem({
   return (
     <Card className={cn('transition-all', task.completed && 'opacity-60')}>
       <CardContent className="p-4 flex items-center gap-4">
+        <div className={cn("w-3 h-3 rounded-full flex-shrink-0", priorityColors[task.priority])} />
         <Checkbox
           id={`task-${task.id}`}
           checked={task.completed}
@@ -94,10 +87,6 @@ export function TaskItem({
               </Badge>
             )}
           </div>
-        </div>
-
-        <div className={cn('flex items-center gap-2', priorityColors[task.priority])}>
-            {priorityIcons[task.priority]}
         </div>
 
         <DropdownMenu>
