@@ -2,12 +2,13 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { format } from 'date-fns';
-import { Calendar as CalendarIcon, Wand2 } from 'lucide-react';
+import { Calendar as CalendarIcon, Wand2, Sparkles, AlertCircle } from 'lucide-react';
 import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import { suggestCategoryAction } from '@/app/actions';
+import { getTaskAssistanceAction, suggestCategoryAction } from '@/app/actions';
+import type { AssistiveTaskPlannerOutput } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -31,6 +32,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useDebounce } from '@/hooks/use-debounce';
 import { cn } from '@/lib/utils';
 import type { Category, Priority, Task } from '@/types';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 
 const taskFormSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -67,6 +70,13 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
   const descriptionValue = form.watch('description');
   const debouncedDescription = useDebounce(descriptionValue, 1000);
 
+  // AI Assistant State
+  const [assistance, setAssistance] = React.useState<AssistiveTaskPlannerOutput | null>(null);
+  const [isAssisting, setIsAssisting] = React.useState(false);
+  const [assistanceError, setAssistanceError] = React.useState<string | null>(null);
+
+  const taskTitle = form.watch('title');
+
   React.useEffect(() => {
     async function getSuggestion() {
       if (debouncedDescription && debouncedDescription.length > 10) {
@@ -87,6 +97,34 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
     }
     getSuggestion();
   }, [debouncedDescription, categories]);
+
+  const handleGetAssistance = async () => {
+    const taskContent = form.getValues('description') || form.getValues('title');
+    if (taskContent.trim().length < 5) {
+      setAssistanceError('Please enter a title or description first (min 5 chars).');
+      return;
+    }
+
+    setIsAssisting(true);
+    setAssistance(null);
+    setAssistanceError(null);
+
+    try {
+      const formData = new FormData();
+      formData.append('task', taskContent);
+      const result = await getTaskAssistanceAction(formData);
+      if (result.success && result.assistance) {
+        setAssistance(result.assistance);
+      } else {
+        setAssistanceError(result.error || 'Failed to get assistance.');
+      }
+    } catch (error) {
+      setAssistanceError('An unexpected error occurred.');
+    } finally {
+      setIsAssisting(false);
+    }
+  };
+
 
   const handleFormSubmit = (data: TaskFormValues) => {
     const submittedTask = {
@@ -133,6 +171,38 @@ export function TaskForm({ task, categories, onSubmit, onCancel }: TaskFormProps
             </FormItem>
           )}
         />
+
+        <div className="space-y-4">
+          <Button type="button" variant="outline" onClick={handleGetAssistance} disabled={isAssisting} className="w-full">
+            <Sparkles className="mr-2 h-4 w-4" />
+            {isAssisting ? 'Analyzing Task...' : 'Get AI Assistance'}
+          </Button>
+
+          {assistanceError && (
+             <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>{assistanceError}</AlertDescription>
+            </Alert>
+          )}
+
+          {assistance && (
+            <Card className="bg-secondary/50">
+              <CardHeader>
+                <CardTitle className="text-base">AI Suggestions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <p><strong>Priority:</strong> {assistance.priority}</p>
+                <p><strong>Best Time:</strong> {assistance.bestTime}</p>
+                <p><strong>Duration:</strong> {assistance.duration}</p>
+                <p><strong>Suggestions:</strong> {assistance.suggestions}</p>
+                <p><strong>Motivation:</strong> <em className="italic">"{assistance.motivation}"</em></p>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField
             control={form.control}
