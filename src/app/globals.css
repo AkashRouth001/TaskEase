@@ -10,13 +10,13 @@
     --card-foreground: 220 23% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 220 23% 8%;
-    --primary: 176 91% 40%; /* #0EAFA3 */
+    --primary: 204 82% 56%; /* Pale Blue */
     --primary-foreground: 0 0% 100%;
     --secondary: 220 13% 95%; /* #F1F3F6 */
     --secondary-foreground: 220 23% 8%;
     --muted: 220 9% 45%; /* #6B7280 */
     --muted-foreground: 220 9% 45%;
-    --accent: 220 13% 95%;
+    --accent: 25 71% 70%; /* Muted Orange */
     --accent-foreground: 220 23% 8%;
     --destructive: 355 100% 67%; /* #FF5A6A */
     --destructive-foreground: 0 0% 100%;
@@ -38,13 +38,13 @@
     --card-foreground: 210 20% 98%;
     --popover: 224 16% 12%;
     --popover-foreground: 210 20% 98%;
-    --primary: 176 81% 45%;
+    --primary: 204 72% 66%;
     --primary-foreground: 220 23% 8%;
     --secondary: 223 15% 20%;
     --secondary-foreground: 210 20% 98%;
     --muted: 215 20% 65%;
     --muted-foreground: 215 20% 65%;
-    --accent: 223 15% 20%;
+    --accent: 25 61% 75%;
     --accent-foreground: 210 20% 98%;
     --destructive: 355 80% 70%;
     --destructive-foreground: 210 20% 98%;
@@ -72,5 +72,64 @@
   .btn-gradient {
     @apply text-white font-semibold rounded-lg px-4 py-2 bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(246,100%,65%)] shadow-lg shadow-[hsl(var(--primary)/0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[hsl(var(--primary)/0.25)];
     transition-timing-function: cubic-bezier(.22,.9,.35,1);
+  }
+  
+  /* Tabs token overrides */
+  :root {
+    --tabs-bg: #F1F3F6;
+    --tabs-surface: #FFFFFF;
+    --tabs-radius: 12px;
+    --tabs-gap: 12px;
+    --tabs-padding: 8px;
+    --muted-border: rgba(11,18,32,0.04);
+    --shadow-1: 0 6px 20px rgba(10,22,35,0.06);
+    --ease: cubic-bezier(.22,.9,.35,1);
+  }
+
+  .dark {
+    --tabs-bg: hsl(223 15% 20%);
+    --tabs-surface: hsl(223 15% 16%);
+  }
+
+  /* Container wrapping the tabs row - safe defaults */
+  .tabs-wrapper {
+    @apply p-0 bg-transparent w-full;
+  }
+
+  /* Tabs row: horizontally scrollable segmented control */
+  .tabs {
+    @apply flex items-center p-2 rounded-xl overflow-x-auto whitespace-nowrap relative z-10;
+    background-color: var(--tabs-bg);
+    gap: var(--tabs-gap);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* hide Firefox scrollbar */
+  }
+
+  /* hide webkit scrollbar */
+  .tabs::-webkit-scrollbar { display: none; }
+
+  /* Individual tab item — DO NOT grow */
+  .tab {
+    @apply flex-shrink-0 px-3 py-2 rounded-lg bg-transparent font-semibold border border-transparent cursor-pointer min-w-[72px] box-border;
+    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+  }
+
+  /* Active tab — pill style, small lift */
+  .tab[data-state=active] {
+    @apply border-border shadow-sm text-primary z-20;
+    background-color: var(--tabs-surface);
+    border-color: var(--muted-border);
+    box-shadow: var(--shadow-1);
+    transform: translateY(-2px);
+  }
+
+  /* Force no full-width behavior */
+  .tabs { @apply justify-start; }
+  .tab { @apply flex-shrink-0; }
+
+
+  /* Accessibility: focus state for keyboard navigation */
+  .tab:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }

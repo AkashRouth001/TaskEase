@@ -113,14 +113,16 @@ export function Dashboard() {
           <ProgressAnalytics tasks={tasks} categories={categories} />
           {view === 'list' ? (
             <div>
-              <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
-                <TabsList>
-                  <TabsTrigger value="all">All Tasks</TabsTrigger>
-                  <TabsTrigger value="today">Today</TabsTrigger>
-                  <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-                  <TabsTrigger value="completed">Completed</TabsTrigger>
-                </TabsList>
-              </Tabs>
+              <div className="tabs-wrapper">
+                <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
+                  <TabsList className="tabs">
+                    <TabsTrigger value="all" className="tab">All Tasks</TabsTrigger>
+                    <TabsTrigger value="today" className="tab">Today</TabsTrigger>
+                    <TabsTrigger value="upcoming" className="tab">Upcoming</TabsTrigger>
+                    <TabsTrigger value="completed" className="tab">Completed</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </div>
               <div className="mt-6">
                 <TaskList
                   tasks={filteredTasks}
