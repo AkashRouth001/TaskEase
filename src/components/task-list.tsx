@@ -19,11 +19,15 @@ export function TaskList({
   const incompleteTasks = tasks.filter((task) => !task.completed);
   const completedTasks = tasks.filter((task) => task.completed);
 
+  if (tasks.length === 0) {
+    return <p className="text-muted-foreground text-sm">No tasks in this view.</p>
+  }
+
   return (
     <div className="space-y-8">
-      <div>
-        <h2 className="text-lg font-medium text-foreground mb-4">To-Do</h2>
-        {incompleteTasks.length > 0 ? (
+      {incompleteTasks.length > 0 && (
+        <div>
+          <h2 className="text-lg font-medium text-foreground mb-4">To-Do</h2>
           <div className="space-y-3">
             {incompleteTasks.map((task) => (
               <TaskItem
@@ -36,10 +40,9 @@ export function TaskList({
               />
             ))}
           </div>
-        ) : (
-          <p className="text-muted-foreground text-sm">No tasks to do. Great job!</p>
-        )}
-      </div>
+        </div>
+      )}
+      
       {completedTasks.length > 0 && (
         <div>
           <h2 className="text-lg font-medium text-foreground mb-4">Completed</h2>

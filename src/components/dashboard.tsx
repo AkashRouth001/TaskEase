@@ -1,7 +1,7 @@
 'use client';
 
 import { Plus } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -11,9 +11,11 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { categories as mockCategories, tasks as mockTasks } from '@/lib/mock-data';
 import type { Task } from '@/types';
+import { isToday, isFuture, isPast } from 'date-fns';
 
 import { CalendarView } from './calendar-view';
 import { Logo } from './logo';
@@ -22,6 +24,8 @@ import { TaskForm } from './task-form';
 import { TaskList } from './task-list';
 import { ThemeToggle } from './theme-toggle';
 
+type Filter = 'all' | 'today' | 'upcoming' | 'completed';
+
 export function Dashboard() {
   const { toast } = useToast();
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
@@ -29,12 +33,13 @@ export function Dashboard() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [view, setView] = useState<'list' | 'calendar'>('list');
+  const [filter, setFilter] = useState<Filter>('all');
 
   const handleAddTask = () => {
     setEditingTask(null);
     setIsSheetOpen(true);
   };
-  
+
   const handleEditTask = (task: Task) => {
     setEditingTask(task);
     setIsSheetOpen(true);
@@ -46,20 +51,35 @@ export function Dashboard() {
 
   const handleDeleteTask = (taskId: string) => {
     setTasks(tasks.filter((t) => t.id !== taskId));
-    toast({ title: "Task deleted successfully" });
+    toast({ title: 'Task deleted successfully' });
   };
-  
+
   const handleFormSubmit = (task: Task) => {
     if (editingTask) {
       setTasks(tasks.map((t) => (t.id === task.id ? task : t)));
-       toast({ title: "Task updated successfully" });
+      toast({ title: 'Task updated successfully' });
     } else {
       setTasks([task, ...tasks]);
-       toast({ title: "Task created successfully" });
+      toast({ title: 'Task created successfully' });
     }
     setIsSheetOpen(false);
     setEditingTask(null);
   };
+  
+  const filteredTasks = useMemo(() => {
+    switch (filter) {
+      case 'today':
+        return tasks.filter(task => task.dueDate && isToday(new Date(task.dueDate)));
+      case 'upcoming':
+        return tasks.filter(task => task.dueDate && isFuture(new Date(task.dueDate)) && !isToday(new Date(task.dueDate)));
+      case 'completed':
+        return tasks.filter(task => task.completed);
+      case 'all':
+      default:
+        return tasks;
+    }
+  }, [tasks, filter]);
+
 
   return (
     <div className="grid min-h-screen w-full lg:grid-cols-[280px_1fr]">
@@ -88,13 +108,25 @@ export function Dashboard() {
         </header>
         <main className="flex-1 p-4 md:p-6 lg:p-8">
           {view === 'list' ? (
-            <TaskList
-              tasks={tasks}
-              categories={categories}
-              onUpdateTask={handleUpdateTask}
-              onDeleteTask={handleDeleteTask}
-              onEditTask={handleEditTask}
-            />
+            <>
+              <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
+                <TabsList>
+                  <TabsTrigger value="all">All Tasks</TabsTrigger>
+                  <TabsTrigger value="today">Today</TabsTrigger>
+                  <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+                  <TabsTrigger value="completed">Completed</TabsTrigger>
+                </TabsList>
+              </Tabs>
+              <div className="mt-6">
+                <TaskList
+                  tasks={filteredTasks}
+                  categories={categories}
+                  onUpdateTask={handleUpdateTask}
+                  onDeleteTask={handleDeleteTask}
+                  onEditTask={handleEditTask}
+                />
+              </div>
+            </>
           ) : (
             <CalendarView tasks={tasks} />
           )}
@@ -107,8 +139,8 @@ export function Dashboard() {
             <SheetTitle>{editingTask ? 'Edit Task' : 'Create Task'}</SheetTitle>
             <SheetDescription>
               {editingTask
-                ? "Update the details of your task."
-                : "Fill in the details to add a new task to your list."}
+                ? 'Update the details of your task.'
+                : 'Fill in the details to add a new task to your list.'}
             </SheetDescription>
           </SheetHeader>
           <div className="mt-8">
