@@ -27,8 +27,8 @@ export function TaskList({
     <div className="space-y-8">
       {incompleteTasks.length > 0 && (
         <div>
-          <h2 className="text-lg font-medium text-foreground mb-4">To-Do</h2>
-          <div className="space-y-3">
+          <h2 className="font-headline text-xl font-semibold text-foreground mb-4">To-Do</h2>
+          <div className="space-y-4">
             {incompleteTasks.map((task) => (
               <TaskItem
                 key={task.id}
@@ -45,8 +45,8 @@ export function TaskList({
       
       {completedTasks.length > 0 && (
         <div>
-          <h2 className="text-lg font-medium text-foreground mb-4">Completed</h2>
-          <div className="space-y-3">
+          <h2 className="font-headline text-xl font-semibold text-foreground mb-4">Completed</h2>
+          <div className="space-y-4">
             {completedTasks.map((task) => (
               <TaskItem
                 key={task.id}

@@ -98,12 +98,12 @@ export function Dashboard() {
         </div>
       </div>
       <div className="flex flex-col">
-        <header className="flex h-14 lg:h-[60px] items-center gap-4 border-b bg-card px-6">
+        <header className="flex h-14 lg:h-[60px] items-center gap-4 border-b bg-card/80 px-6 backdrop-blur-sm sticky top-0 z-10">
           {/* Mobile Nav could go here */}
           <div className="flex-1">
             {/* Can add search or other header items */}
           </div>
-          <Button onClick={handleAddTask}>
+          <Button onClick={handleAddTask} className="btn-gradient">
             <Plus className="mr-2 h-4 w-4" /> Add Task
           </Button>
           <ThemeToggle />
