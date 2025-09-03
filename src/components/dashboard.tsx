@@ -23,7 +23,6 @@ import { MainNav } from './main-nav';
 import { TaskForm } from './task-form';
 import { TaskList } from './task-list';
 import { ThemeToggle } from './theme-toggle';
-import { WeeklyInsights } from './weekly-insights';
 import { ProgressAnalytics } from './progress-analytics';
 
 type Filter = 'all' | 'today' | 'upcoming' | 'completed';
@@ -109,7 +108,6 @@ export function Dashboard() {
           <ThemeToggle />
         </header>
         <main className="flex-1 p-4 md:p-6 lg:p-8 space-y-8">
-          <WeeklyInsights tasks={tasks} />
           <ProgressAnalytics tasks={tasks} categories={categories} />
           {view === 'list' ? (
             <div>
