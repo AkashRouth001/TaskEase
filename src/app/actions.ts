@@ -38,12 +38,12 @@ const TaskInsightSchema = z.object({
   category: z.string(),
 });
 
-export const GenerateWeeklyInsightsInputSchema = z.object({
+const GenerateWeeklyInsightsInputSchema = z.object({
   tasks: z.array(TaskInsightSchema).describe('A list of the user\'s tasks from the past week.'),
 });
 export type GenerateWeeklyInsightsInput = z.infer<typeof GenerateWeeklyInsightsInputSchema>;
 
-export const GenerateWeeklyInsightsOutputSchema = z.object({
+const GenerateWeeklyInsightsOutputSchema = z.object({
   insights: z
     .array(z.string())
     .length(3)
